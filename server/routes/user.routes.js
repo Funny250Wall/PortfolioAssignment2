@@ -1,0 +1,16 @@
+import express from 'express'
+import userCtrl from '../controllers/user.controller.js'
+
+const router = express.Router()
+
+router.route('/api/users')
+    .get(userCtrl.list)
+    .post(userCtrl.create)
+    .delete(userCtrl.removeAll)
+
+router.route('/api/users/:id')
+    .get(userCtrl.userByID)
+    .put(userCtrl.update)
+    .delete(userCtrl.remove)
+
+export default router
