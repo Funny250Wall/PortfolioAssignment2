@@ -1,4 +1,6 @@
+
 import mongoose from 'mongoose'
+
 
 const ContactSchema = new mongoose.Schema({
     firstname: {
@@ -9,7 +11,15 @@ const ContactSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    contactNumber: {
+        type: String,
+        required: true
+    },
     email: {
+        type: String,
+        required: true
+    },
+    message: {
         type: String,
         required: true
     }

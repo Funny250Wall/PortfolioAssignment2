@@ -13,6 +13,11 @@ unique: 'Email already exists',
 match: [/.+\@.+\..+/, 'Please fill a valid email address'],
 required: 'Email is required'
 },
+role: {
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user'
+},
 created: {
 type: Date,
 default: Date.now
