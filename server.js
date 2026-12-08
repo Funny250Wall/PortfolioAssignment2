@@ -21,10 +21,12 @@ app.use('/', authRoutes)
 app.get("/", function (req, res) {
     res.send("Welcome to my Portfolio :)");
 });
+console.log("MongoDB URI loaded:", config.mongoUri.startsWith("mongodb+srv://"));
 mongoose.connect(config.mongoUri)
 console.log("Mongoose Connected!")
-app.listen(3000);
-console.log("Server running at http://localhost:3000/");
+app.listen(config.port, () => {
+    console.log(`Server running on port ${config.port}`);
+});
 
 //module.exports = app;
 export default app;
